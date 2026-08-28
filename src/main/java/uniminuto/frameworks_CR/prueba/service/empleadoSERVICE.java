@@ -22,7 +22,9 @@ public class empleadoSERVICE {
         return empleadoRepository.findById(id).orElseThrow(() -> new RuntimeException("Empleado no encontrado con id: " + id));
     }
 
-
+    public List<empleadoENTITY> listarPorDepartamento(long departamentoId) {
+    return empleadoRepository.findByDepartamentoId(departamentoId);
+    }
     public empleadoENTITY guardar(empleadoDTO empleadoDto) {
         departamentoENTITY departamento = departamentoRepository.findById(empleadoDto.getDepartamentoId()).orElseThrow(() -> new RuntimeException("Departamento no encontrado con id: " ));
         empleadoENTITY empleado = new empleadoENTITY();
