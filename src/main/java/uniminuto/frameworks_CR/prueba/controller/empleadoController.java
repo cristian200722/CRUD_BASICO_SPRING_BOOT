@@ -24,6 +24,13 @@ private final empleadoSERVICE empleadoService;
         this.empleadoService = empleadoService;
     }
 
+    @GetMapping("/departamento/{departamentoId}")
+public List<empleadoENTITY> listarPorDepartamento(
+        @PathVariable long departamentoId) {
+
+    return empleadoService.listarPorDepartamento(departamentoId);
+}
+
     @GetMapping
     public List<empleadoENTITY> listar() {
         return empleadoService.listar();
